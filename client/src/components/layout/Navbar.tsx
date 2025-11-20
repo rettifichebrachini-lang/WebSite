@@ -57,7 +57,8 @@ export function Navbar() {
             {/* Explicit Red Button */}
             <Button 
               onClick={() => scrollToSection("contact")} 
-              className="bg-[#D32F2F] text-white hover:bg-[#B71C1C]"
+              className="!bg-[#D32F2F] !text-white hover:!bg-[#B71C1C] border-none"
+              style={{ backgroundColor: '#D32F2F', color: 'white' }}
             >
               Richiedi Preventivo
             </Button>
@@ -106,7 +107,8 @@ export function Navbar() {
               </a>
               <Button 
                 onClick={() => scrollToSection("contact")} 
-                className="w-full bg-[#D32F2F] text-white hover:bg-[#B71C1C]"
+                className="w-full !bg-[#D32F2F] !text-white hover:!bg-[#B71C1C] border-none"
+                style={{ backgroundColor: '#D32F2F', color: 'white' }}
               >
                 Richiedi Preventivo
               </Button>

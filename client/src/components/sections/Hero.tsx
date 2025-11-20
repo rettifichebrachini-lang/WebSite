@@ -39,7 +39,8 @@ export function Hero() {
             <Button 
               onClick={scrollToContact}
               size="lg" 
-              className="bg-[#D32F2F] hover:bg-[#B71C1C] text-white border-none text-lg px-8 h-14 rounded-none uppercase tracking-wide font-bold"
+              className="!bg-[#D32F2F] hover:!bg-[#B71C1C] !text-white border-none text-lg px-8 h-14 rounded-none uppercase tracking-wide font-bold"
+              style={{ backgroundColor: '#D32F2F', color: 'white' }}
             >
               Richiedi Preventivo
             </Button>
