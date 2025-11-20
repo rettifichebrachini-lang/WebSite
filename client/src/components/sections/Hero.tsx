@@ -21,13 +21,13 @@ export function Hero() {
 
       <div className="container relative z-10 mx-auto px-4 md:px-6">
         <div className="max-w-2xl text-white space-y-8 animate-in slide-in-from-left duration-700 fade-in">
-          <div className="inline-block px-3 py-1 border border-accent/50 rounded text-accent text-sm font-medium tracking-wider uppercase bg-accent/10 backdrop-blur-sm">
+          <div className="inline-block px-3 py-1 border border-[#D32F2F]/50 rounded text-[#D32F2F] text-sm font-medium tracking-wider uppercase bg-[#D32F2F]/10 backdrop-blur-sm">
             Dal 1985
           </div>
           
           <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight tracking-tight">
             PRECISIONE <br />
-            <span className="text-accent">MECCANICA</span>
+            <span className="text-[#D32F2F]">MECCANICA</span>
           </h1>
           
           <p className="text-lg md:text-xl text-gray-300 font-light leading-relaxed max-w-lg">
@@ -39,7 +39,7 @@ export function Hero() {
             <Button 
               onClick={scrollToContact}
               size="lg" 
-              className="bg-accent hover:bg-accent/90 text-white border-none text-lg px-8 h-14 rounded-none uppercase tracking-wide font-bold"
+              className="bg-[#D32F2F] hover:bg-[#B71C1C] text-white border-none text-lg px-8 h-14 rounded-none uppercase tracking-wide font-bold"
             >
               Richiedi Preventivo
             </Button>
@@ -57,7 +57,7 @@ export function Hero() {
       </div>
       
       {/* Decorative bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent z-10" />
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-neutral-50/0 to-transparent z-10" />
     </section>
   );
 }
