@@ -54,11 +54,10 @@ export function Navbar() {
                 WhatsApp
               </Button>
             </a>
-            {/* Explicit Red Button */}
+            {/* Explicit Red Button - Using standard Tailwind classes */}
             <Button 
               onClick={() => scrollToSection("contact")} 
-              className="!bg-[#D32F2F] !text-white hover:!bg-[#B71C1C] border-none"
-              style={{ backgroundColor: '#D32F2F', color: 'white' }}
+              className="bg-red-600 text-white hover:bg-red-700 border-none"
             >
               Richiedi Preventivo
             </Button>
@@ -107,8 +106,7 @@ export function Navbar() {
               </a>
               <Button 
                 onClick={() => scrollToSection("contact")} 
-                className="w-full !bg-[#D32F2F] !text-white hover:!bg-[#B71C1C] border-none"
-                style={{ backgroundColor: '#D32F2F', color: 'white' }}
+                className="w-full bg-red-600 text-white hover:bg-red-700 border-none"
               >
                 Richiedi Preventivo
               </Button>

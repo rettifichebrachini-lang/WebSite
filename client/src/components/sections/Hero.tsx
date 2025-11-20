@@ -21,13 +21,13 @@ export function Hero() {
 
       <div className="container relative z-10 mx-auto px-4 md:px-6">
         <div className="max-w-2xl text-white space-y-8 animate-in slide-in-from-left duration-700 fade-in">
-          <div className="inline-block px-3 py-1 border border-[#D32F2F]/50 rounded text-[#D32F2F] text-sm font-medium tracking-wider uppercase bg-[#D32F2F]/10 backdrop-blur-sm">
+          <div className="inline-block px-3 py-1 border border-red-600/50 rounded text-red-500 text-sm font-medium tracking-wider uppercase bg-red-900/20 backdrop-blur-sm">
             Dal 1985
           </div>
           
           <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight tracking-tight">
             PRECISIONE <br />
-            <span className="text-[#D32F2F]">MECCANICA</span>
+            <span className="text-red-600">MECCANICA</span>
           </h1>
           
           <p className="text-lg md:text-xl text-gray-300 font-light leading-relaxed max-w-lg">
@@ -39,8 +39,7 @@ export function Hero() {
             <Button 
               onClick={scrollToContact}
               size="lg" 
-              className="!bg-[#D32F2F] hover:!bg-[#B71C1C] !text-white border-none text-lg px-8 h-14 rounded-none uppercase tracking-wide font-bold"
-              style={{ backgroundColor: '#D32F2F', color: 'white' }}
+              className="bg-red-600 hover:bg-red-700 text-white border-none text-lg px-8 h-14 rounded-none uppercase tracking-wide font-bold"
             >
               Richiedi Preventivo
             </Button>
