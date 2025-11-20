@@ -46,7 +46,7 @@ export function Contact() {
           <div className="space-y-8">
             <div>
               <h2 className="text-primary font-bold text-4xl mb-4">CONTATTACI</h2>
-              <div className="w-24 h-1 bg-accent mb-6" />
+              <div className="w-24 h-1 bg-primary mb-6" />
               <p className="text-muted-foreground text-lg">
                 Hai bisogno di un preventivo o di informazioni tecniche? 
                 Compila il modulo o vieni a trovarci in officina.
@@ -54,12 +54,27 @@ export function Contact() {
             </div>
 
             <div className="space-y-6">
-              <Card className="border-l-4 border-l-accent">
-                <CardContent className="p-6 flex items-start space-x-4">
-                  <MapPin className="h-6 w-6 text-accent mt-1" />
-                  <div>
-                    <h3 className="font-bold text-lg text-primary">Dove Siamo</h3>
-                    <p className="text-muted-foreground">Via dell'Artigianato, 45<br />Zona Industriale, 00100 Roma (RM)</p>
+              <Card className="border-l-4 border-l-primary overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="p-6 flex items-start space-x-4">
+                    <MapPin className="h-6 w-6 text-primary mt-1" />
+                    <div>
+                      <h3 className="font-bold text-lg text-primary">Dove Siamo</h3>
+                      <p className="text-muted-foreground">Via dell'Artigianato, 45<br />Zona Industriale, 00100 Roma (RM)</p>
+                    </div>
+                  </div>
+                  {/* Google Maps Embed */}
+                  <div className="w-full h-[300px] bg-muted">
+                    <iframe 
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d190029.0177281512!2d12.395914939965266!3d41.909985979043585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f6196f9928ebb%3A0xb90f770693656e38!2sRoma%20RM!5e0!3m2!1sit!2sit!4v1710930000000!5m2!1sit!2sit" 
+                      width="100%" 
+                      height="100%" 
+                      style={{ border: 0 }} 
+                      allowFullScreen 
+                      loading="lazy" 
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Google Maps Location"
+                    ></iframe>
                   </div>
                 </CardContent>
               </Card>
@@ -110,7 +125,7 @@ export function Contact() {
                     <FormItem>
                       <FormLabel>Nome e Cognome</FormLabel>
                       <FormControl>
-                        <Input placeholder="Mario Rossi" {...field} className="bg-background" />
+                        <Input placeholder="Mario Rossi" {...field} className="bg-background focus-visible:ring-primary" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -124,7 +139,7 @@ export function Contact() {
                       <FormItem>
                         <FormLabel>Email</FormLabel>
                         <FormControl>
-                          <Input placeholder="mario@email.com" {...field} className="bg-background" />
+                          <Input placeholder="mario@email.com" {...field} className="bg-background focus-visible:ring-primary" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -137,7 +152,7 @@ export function Contact() {
                       <FormItem>
                         <FormLabel>Telefono</FormLabel>
                         <FormControl>
-                          <Input placeholder="+39 333..." {...field} className="bg-background" />
+                          <Input placeholder="+39 333..." {...field} className="bg-background focus-visible:ring-primary" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -153,7 +168,7 @@ export function Contact() {
                       <FormControl>
                         <Textarea 
                           placeholder="Descrivi la tua richiesta..." 
-                          className="min-h-[120px] bg-background" 
+                          className="min-h-[120px] bg-background focus-visible:ring-primary" 
                           {...field} 
                         />
                       </FormControl>
@@ -161,7 +176,7 @@ export function Contact() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full h-12 text-lg font-bold bg-accent hover:bg-accent/90 text-white">
+                <Button type="submit" className="w-full h-12 text-lg font-bold bg-primary hover:bg-primary/90 text-white">
                   <Send className="mr-2 h-4 w-4" /> Invia Richiesta
                 </Button>
               </form>

@@ -44,72 +44,73 @@
 }
 
 :root {
-  /* Precision Industrial Theme */
-  /* Primary: Deep Mechanic Blue */
-  --primary: 215 80% 35%;
-  --primary-foreground: 210 40% 98%;
+  /* Red/Black Performance Theme */
+  
+  /* Primary: Racing Red */
+  --primary: 0 85% 60%;
+  --primary-foreground: 0 0% 100%;
 
-  /* Secondary: Metallic Silver/Grey */
-  --secondary: 210 20% 90%;
-  --secondary-foreground: 215 80% 35%;
+  /* Secondary: Dark Asphalt/Black */
+  --secondary: 0 0% 10%;
+  --secondary-foreground: 0 0% 98%;
 
   /* Backgrounds */
   --background: 0 0% 100%;
-  --foreground: 215 25% 27%;
+  --foreground: 0 0% 10%;
 
   /* Cards */
   --card: 0 0% 100%;
-  --card-foreground: 215 25% 27%;
+  --card-foreground: 0 0% 10%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 215 25% 27%;
+  --popover-foreground: 0 0% 10%;
 
-  /* Accents: Safety Orange for CTAs or highlights */
-  --accent: 25 95% 53%;
+  /* Accents: Dark Red/Black */
+  --accent: 0 0% 15%;
   --accent-foreground: 0 0% 100%;
 
-  /* Muted Technical Greys */
-  --muted: 210 20% 96%;
-  --muted-foreground: 215 20% 45%;
+  /* Muted Greys */
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 40%;
 
   --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive-foreground: 0 0% 98%;
 
-  --border: 215 20% 90%;
-  --input: 215 20% 90%;
-  --ring: 215 80% 35%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 0 85% 60%;
 
   --radius: 0.25rem;
 }
 
 .dark {
-  --background: 215 25% 10%;
-  --foreground: 210 40% 98%;
+  --background: 0 0% 5%;
+  --foreground: 0 0% 98%;
 
-  --card: 215 25% 15%;
-  --card-foreground: 210 40% 98%;
+  --card: 0 0% 8%;
+  --card-foreground: 0 0% 98%;
 
-  --popover: 215 25% 15%;
-  --popover-foreground: 210 40% 98%;
+  --popover: 0 0% 8%;
+  --popover-foreground: 0 0% 98%;
 
-  --primary: 215 80% 45%;
-  --primary-foreground: 210 40% 98%;
+  --primary: 0 85% 55%;
+  --primary-foreground: 0 0% 98%;
 
-  --secondary: 215 25% 20%;
-  --secondary-foreground: 210 40% 98%;
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 0 0% 98%;
 
-  --muted: 215 25% 20%;
-  --muted-foreground: 215 20% 65%;
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 60%;
 
-  --accent: 25 95% 53%;
+  --accent: 0 85% 60%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive-foreground: 0 0% 98%;
 
-  --border: 215 25% 20%;
-  --input: 215 25% 20%;
-  --ring: 215 80% 45%;
+  --border: 0 0% 15%;
+  --input: 0 0% 15%;
+  --ring: 0 85% 60%;
 }
 
 @layer base {
