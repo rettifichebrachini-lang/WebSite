@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import service1 from "@assets/generated_images/engine_cylinder_head_resurfacing_machine.png";
 import service2 from "@assets/generated_images/crankshaft_grinding_precision_work.png";
 import service3 from "@assets/generated_images/industrial_lathe_machine_turning_metal.png";
-import service4 from "@assets/generated_images/car_repair_shop_autofficina.png";
+import service4 from "@assets/generated_images/car_repair_shop_with_modern_equipment.png";
 import { Hammer, Cog, Wrench, Car } from "lucide-react";
 
 const services = [
