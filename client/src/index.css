@@ -44,18 +44,18 @@
 }
 
 :root {
-  /* Red/Black Performance Theme */
+  /* Red/Black Performance Theme - Darker Mode Default */
   
   /* Primary: Racing Red */
   --primary: 0 85% 60%;
   --primary-foreground: 0 0% 100%;
 
-  /* Secondary: Dark Asphalt/Black */
-  --secondary: 0 0% 10%;
+  /* Secondary: Black */
+  --secondary: 0 0% 5%;
   --secondary-foreground: 0 0% 98%;
 
-  /* Backgrounds */
-  --background: 0 0% 100%;
+  /* Backgrounds - Shifting to darker defaults even in light mode for "more black" feel */
+  --background: 0 0% 98%;
   --foreground: 0 0% 10%;
 
   /* Cards */
@@ -65,19 +65,19 @@
   --popover: 0 0% 100%;
   --popover-foreground: 0 0% 10%;
 
-  /* Accents: Dark Red/Black */
-  --accent: 0 0% 15%;
+  /* Accents: Dark Grey */
+  --accent: 0 0% 20%;
   --accent-foreground: 0 0% 100%;
 
   /* Muted Greys */
-  --muted: 0 0% 94%;
+  --muted: 0 0% 90%;
   --muted-foreground: 0 0% 40%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 0 0% 90%;
-  --input: 0 0% 90%;
+  --border: 0 0% 85%;
+  --input: 0 0% 85%;
   --ring: 0 85% 60%;
 
   --radius: 0.25rem;

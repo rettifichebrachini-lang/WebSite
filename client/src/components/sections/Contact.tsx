@@ -2,12 +2,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, ChevronDown, ChevronUp } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 const formSchema = z.object({
   name: z.string().min(2, "Nome troppo corto"),
@@ -18,6 +20,8 @@ const formSchema = z.object({
 
 export function Contact() {
   const { toast } = useToast();
+  const [isMapOpen, setIsMapOpen] = useState(false);
+  
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -38,75 +42,93 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 bg-muted/30">
-      <div className="container mx-auto px-4 md:px-6">
+    <section id="contact" className="py-24 bg-neutral-950 relative overflow-hidden">
+      {/* Background Texture */}
+      <div className="absolute inset-0 opacity-10 pointer-events-none" 
+           style={{ backgroundImage: 'radial-gradient(#444 1px, transparent 1px)', backgroundSize: '30px 30px' }}>
+      </div>
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           
           {/* Contact Info */}
           <div className="space-y-8">
             <div>
-              <h2 className="text-primary font-bold text-4xl mb-4">CONTATTACI</h2>
+              <h2 className="text-white font-bold text-4xl mb-4">CONTATTACI</h2>
               <div className="w-24 h-1 bg-primary mb-6" />
-              <p className="text-muted-foreground text-lg">
+              <p className="text-gray-400 text-lg">
                 Hai bisogno di un preventivo o di informazioni tecniche? 
                 Compila il modulo o vieni a trovarci in officina.
               </p>
             </div>
 
             <div className="space-y-6">
-              <Card className="border-l-4 border-l-primary overflow-hidden">
-                <CardContent className="p-0">
-                  <div className="p-6 flex items-start space-x-4">
-                    <MapPin className="h-6 w-6 text-primary mt-1" />
-                    <div>
-                      <h3 className="font-bold text-lg text-primary">Dove Siamo</h3>
-                      <p className="text-muted-foreground">Via dell'Artigianato, 45<br />Zona Industriale, 00100 Roma (RM)</p>
+              <Card className="border-l-4 border-l-primary overflow-hidden bg-neutral-900 border-t-0 border-r-0 border-b-0 text-white">
+                <Collapsible open={isMapOpen} onOpenChange={setIsMapOpen}>
+                  <CardContent className="p-0">
+                    <div className="p-6 flex items-start justify-between space-x-4">
+                      <div className="flex items-start space-x-4">
+                        <MapPin className="h-6 w-6 text-primary mt-1" />
+                        <div>
+                          <h3 className="font-bold text-lg text-white">Dove Siamo</h3>
+                          <p className="text-gray-400">Via dell'Artigianato, 45<br />Zona Industriale, 00100 Roma (RM)</p>
+                        </div>
+                      </div>
+                      <CollapsibleTrigger asChild>
+                        <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white hover:bg-white/10">
+                          {isMapOpen ? "Chiudi Mappa" : "Vedi Mappa"}
+                          {isMapOpen ? <ChevronUp className="ml-2 h-4 w-4" /> : <ChevronDown className="ml-2 h-4 w-4" />}
+                        </Button>
+                      </CollapsibleTrigger>
                     </div>
-                  </div>
-                  {/* Google Maps Embed */}
-                  <div className="w-full h-[300px] bg-muted">
-                    <iframe 
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d190029.0177281512!2d12.395914939965266!3d41.909985979043585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f6196f9928ebb%3A0xb90f770693656e38!2sRoma%20RM!5e0!3m2!1sit!2sit!4v1710930000000!5m2!1sit!2sit" 
-                      width="100%" 
-                      height="100%" 
-                      style={{ border: 0 }} 
-                      allowFullScreen 
-                      loading="lazy" 
-                      referrerPolicy="no-referrer-when-downgrade"
-                      title="Google Maps Location"
-                    ></iframe>
-                  </div>
-                </CardContent>
+                    
+                    {/* Google Maps Embed - Collapsible */}
+                    <CollapsibleContent className="animate-slide-down">
+                      <div className="w-full h-[300px] bg-muted relative border-t border-white/10">
+                        <iframe 
+                          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d190029.0177281512!2d12.395914939965266!3d41.909985979043585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f6196f9928ebb%3A0xb90f770693656e38!2sRoma%20RM!5e0!3m2!1sit!2sit!4v1710930000000!5m2!1sit!2sit" 
+                          width="100%" 
+                          height="100%" 
+                          style={{ border: 0 }} 
+                          allowFullScreen 
+                          loading="lazy" 
+                          referrerPolicy="no-referrer-when-downgrade"
+                          title="Google Maps Location"
+                        ></iframe>
+                      </div>
+                    </CollapsibleContent>
+                  </CardContent>
+                </Collapsible>
               </Card>
 
-              <Card className="border-l-4 border-l-primary">
+              <Card className="border-l-4 border-l-primary bg-neutral-900 border-t-0 border-r-0 border-b-0 text-white">
                 <CardContent className="p-6 flex items-start space-x-4">
                   <Phone className="h-6 w-6 text-primary mt-1" />
                   <div>
-                    <h3 className="font-bold text-lg text-primary">Telefono & WhatsApp</h3>
-                    <p className="text-muted-foreground">+39 06 12345678</p>
-                    <p className="text-muted-foreground text-sm mt-1 text-green-600 font-medium">Disponibile su WhatsApp</p>
+                    <h3 className="font-bold text-lg text-white">Telefono & WhatsApp</h3>
+                    <p className="text-gray-400">+39 06 12345678</p>
+                    <p className="text-sm mt-1 text-green-500 font-medium">Disponibile su WhatsApp</p>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="border-l-4 border-l-primary">
+              <Card className="border-l-4 border-l-primary bg-neutral-900 border-t-0 border-r-0 border-b-0 text-white">
                 <CardContent className="p-6 flex items-start space-x-4">
                   <Mail className="h-6 w-6 text-primary mt-1" />
                   <div>
-                    <h3 className="font-bold text-lg text-primary">Email</h3>
-                    <p className="text-muted-foreground">info@rettifichebrachini.it</p>
+                    <h3 className="font-bold text-lg text-white">Email</h3>
+                    <p className="text-gray-400">info@rettifichebrachini.it</p>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="border-l-4 border-l-primary">
+              <Card className="border-l-4 border-l-primary bg-neutral-900 border-t-0 border-r-0 border-b-0 text-white">
                 <CardContent className="p-6 flex items-start space-x-4">
                   <Clock className="h-6 w-6 text-primary mt-1" />
                   <div>
-                    <h3 className="font-bold text-lg text-primary">Orari di Apertura</h3>
-                    <p className="text-muted-foreground">Lun - Ven: 08:30 - 13:00 / 14:30 - 18:00</p>
-                    <p className="text-muted-foreground">Sabato: Su appuntamento</p>
+                    <h3 className="font-bold text-lg text-white">Orari di Apertura</h3>
+                    <p className="text-gray-400">Lun - Ven: 08:30 - 13:00 / 14:30 - 18:00</p>
+                    <p className="text-gray-400">Sabato: Su appuntamento</p>
                   </div>
                 </CardContent>
               </Card>
@@ -114,8 +136,8 @@ export function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-card rounded-xl shadow-lg p-8 border border-border">
-            <h3 className="text-2xl font-bold text-primary mb-6">Inviaci un Messaggio</h3>
+          <div className="bg-neutral-900 rounded-xl shadow-2xl p-8 border border-white/10">
+            <h3 className="text-2xl font-bold text-white mb-6">Inviaci un Messaggio</h3>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -123,9 +145,9 @@ export function Contact() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nome e Cognome</FormLabel>
+                      <FormLabel className="text-gray-300">Nome e Cognome</FormLabel>
                       <FormControl>
-                        <Input placeholder="Mario Rossi" {...field} className="bg-background focus-visible:ring-primary" />
+                        <Input placeholder="Mario Rossi" {...field} className="bg-black/50 border-white/20 text-white focus-visible:ring-primary placeholder:text-gray-600" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -137,9 +159,9 @@ export function Contact() {
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email</FormLabel>
+                        <FormLabel className="text-gray-300">Email</FormLabel>
                         <FormControl>
-                          <Input placeholder="mario@email.com" {...field} className="bg-background focus-visible:ring-primary" />
+                          <Input placeholder="mario@email.com" {...field} className="bg-black/50 border-white/20 text-white focus-visible:ring-primary placeholder:text-gray-600" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -150,9 +172,9 @@ export function Contact() {
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Telefono</FormLabel>
+                        <FormLabel className="text-gray-300">Telefono</FormLabel>
                         <FormControl>
-                          <Input placeholder="+39 333..." {...field} className="bg-background focus-visible:ring-primary" />
+                          <Input placeholder="+39 333..." {...field} className="bg-black/50 border-white/20 text-white focus-visible:ring-primary placeholder:text-gray-600" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -164,11 +186,11 @@ export function Contact() {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Messaggio</FormLabel>
+                      <FormLabel className="text-gray-300">Messaggio</FormLabel>
                       <FormControl>
                         <Textarea 
                           placeholder="Descrivi la tua richiesta..." 
-                          className="min-h-[120px] bg-background focus-visible:ring-primary" 
+                          className="min-h-[120px] bg-black/50 border-white/20 text-white focus-visible:ring-primary placeholder:text-gray-600" 
                           {...field} 
                         />
                       </FormControl>
@@ -176,7 +198,7 @@ export function Contact() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full h-12 text-lg font-bold bg-primary hover:bg-primary/90 text-white">
+                <Button type="submit" className="w-full h-12 text-lg font-bold bg-[#D32F2F] hover:bg-[#B71C1C] text-white border-none">
                   <Send className="mr-2 h-4 w-4" /> Invia Richiesta
                 </Button>
               </form>
