@@ -34,12 +34,12 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="py-24 bg-neutral-900 relative">
+    <section id="services" className="py-24 bg-white relative">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-white font-bold text-4xl md:text-5xl mb-4">I NOSTRI SERVIZI</h2>
+          <h2 className="text-neutral-900 font-bold text-4xl md:text-5xl mb-4">I NOSTRI SERVIZI</h2>
           <div className="w-24 h-1 bg-[#D32F2F] mx-auto mb-6" />
-          <p className="text-gray-400 text-lg">
+          <p className="text-neutral-600 text-lg">
             Offriamo una gamma completa di lavorazioni meccaniche per motori diesel, benzina e industriali.
             Qualità e precisione sono il nostro standard.
           </p>
@@ -47,24 +47,24 @@ export function Services() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, index) => (
-            <Card key={index} className="group overflow-hidden border-none shadow-lg hover:shadow-2xl transition-all duration-300 bg-neutral-800 h-full flex flex-col">
+            <Card key={index} className="group overflow-hidden border border-neutral-200 shadow-sm hover:shadow-xl transition-all duration-300 bg-white h-full flex flex-col">
               <div className="relative h-56 overflow-hidden shrink-0">
                 <img 
                   src={service.image} 
                   alt={service.title} 
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100"
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div className="absolute inset-0 bg-[#D32F2F]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <service.icon className="h-12 w-12 text-white" />
                 </div>
               </div>
               <CardHeader className="pb-2">
-                <CardTitle className="text-xl font-display text-white group-hover:text-[#D32F2F] transition-colors">
+                <CardTitle className="text-xl font-display text-neutral-900 group-hover:text-[#D32F2F] transition-colors">
                   {service.title}
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-grow">
-                <CardDescription className="text-sm leading-relaxed text-gray-400 group-hover:text-gray-300">
+                <CardDescription className="text-sm leading-relaxed text-neutral-600">
                   {service.description}
                 </CardDescription>
               </CardContent>

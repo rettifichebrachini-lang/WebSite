@@ -44,72 +44,72 @@
 }
 
 :root {
-  /* Red/Black Performance Theme - Darker Mode Default */
+  /* Balanced Red/Black Theme */
   
-  /* Primary: Racing Red */
+  /* Primary: Racing Red - Keeping this strong */
   --primary: 0 85% 60%;
   --primary-foreground: 0 0% 100%;
 
-  /* Secondary: Black */
-  --secondary: 0 0% 5%;
+  /* Secondary: Dark Grey */
+  --secondary: 0 0% 20%;
   --secondary-foreground: 0 0% 98%;
 
-  /* Backgrounds - Shifting to darker defaults even in light mode for "more black" feel */
-  --background: 0 0% 98%;
-  --foreground: 0 0% 10%;
+  /* Backgrounds - Lighter, cleaner */
+  --background: 0 0% 98%; /* Off-white */
+  --foreground: 0 0% 15%; /* Dark Grey text */
 
   /* Cards */
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 10%;
+  --card-foreground: 0 0% 15%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 10%;
+  --popover-foreground: 0 0% 15%;
 
-  /* Accents: Dark Grey */
-  --accent: 0 0% 20%;
-  --accent-foreground: 0 0% 100%;
+  /* Accents */
+  --accent: 0 0% 90%;
+  --accent-foreground: 0 0% 15%;
 
-  /* Muted Greys */
-  --muted: 0 0% 90%;
+  /* Muted */
+  --muted: 0 0% 96%;
   --muted-foreground: 0 0% 40%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 0 0% 85%;
-  --input: 0 0% 85%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
   --ring: 0 85% 60%;
 
   --radius: 0.25rem;
 }
 
 .dark {
-  --background: 0 0% 5%;
+  --background: 0 0% 10%;
   --foreground: 0 0% 98%;
 
-  --card: 0 0% 8%;
+  --card: 0 0% 15%;
   --card-foreground: 0 0% 98%;
 
-  --popover: 0 0% 8%;
+  --popover: 0 0% 15%;
   --popover-foreground: 0 0% 98%;
 
   --primary: 0 85% 55%;
   --primary-foreground: 0 0% 98%;
 
-  --secondary: 0 0% 15%;
+  --secondary: 0 0% 25%;
   --secondary-foreground: 0 0% 98%;
 
-  --muted: 0 0% 15%;
+  --muted: 0 0% 20%;
   --muted-foreground: 0 0% 60%;
 
-  --accent: 0 85% 60%;
+  --accent: 0 0% 25%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 0 0% 15%;
-  --input: 0 0% 15%;
+  --border: 0 0% 25%;
+  --input: 0 0% 25%;
   --ring: 0 85% 60%;
 }
 
