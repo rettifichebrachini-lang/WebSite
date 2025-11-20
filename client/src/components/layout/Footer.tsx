@@ -1,6 +1,6 @@
 export function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+    <footer className="bg-black text-white/80 py-12 border-t border-white/10">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
@@ -26,7 +26,7 @@ export function Footer() {
             </p>
           </div>
         </div>
-        <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
           <p>&copy; {new Date().getFullYear()} Rettifiche Brachini. Tutti i diritti riservati.</p>
           <p className="mt-2 md:mt-0">P.IVA: 12345678901</p>
         </div>
