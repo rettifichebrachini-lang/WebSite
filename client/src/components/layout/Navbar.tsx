@@ -1,18 +1,30 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@assets/generated_images/minimalist_logo_for_rettifiche_brachini.png";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [location, setLocation] = useLocation();
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsOpen(false);
+    if (location !== "/") {
+      setLocation("/");
+      // Wait for navigation then scroll
+      setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+    } else {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
     }
+    setIsOpen(false);
   };
 
   return (
@@ -20,7 +32,7 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <div className="flex-shrink-0 cursor-pointer" onClick={() => scrollToSection("hero")}>
+          <div className="flex-shrink-0 cursor-pointer" onClick={() => setLocation("/")}>
             <img src={logo} alt="Rettifiche Brachini Logo" className="h-12 w-auto brightness-0 invert" />
           </div>
 
@@ -38,6 +50,11 @@ export function Navbar() {
             >
               Servizi
             </button>
+            <Link href="/offerte">
+              <button className={`font-medium transition-colors ${location === '/offerte' ? 'text-red-500' : 'text-white/80 hover:text-primary'}`}>
+                Magazzino & Offerte
+              </button>
+            </Link>
             <button 
               onClick={() => scrollToSection("contact")}
               className="text-white/80 hover:text-primary font-medium transition-colors"
@@ -91,6 +108,11 @@ export function Navbar() {
             >
               Servizi
             </button>
+            <Link href="/offerte">
+              <button className="block w-full text-left px-3 py-2 text-base font-medium text-white hover:bg-white/10 rounded-md">
+                Magazzino & Offerte
+              </button>
+            </Link>
             <button 
               onClick={() => scrollToSection("contact")}
               className="block w-full text-left px-3 py-2 text-base font-medium text-white hover:bg-white/10 rounded-md"

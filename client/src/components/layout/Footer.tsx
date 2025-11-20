@@ -1,3 +1,5 @@
+import { Link } from "wouter";
+
 export function Footer() {
   return (
     <footer className="bg-black text-white/80 py-12 border-t border-white/10">
@@ -13,9 +15,10 @@ export function Footer() {
           <div>
             <h4 className="text-white font-bold text-lg mb-4 uppercase tracking-wider">Link Rapidi</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="#hero" className="hover:text-white transition-colors">Home</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">Servizi</a></li>
-              <li><a href="#contact" className="hover:text-white transition-colors">Contatti</a></li>
+              <li><a href="/#hero" className="hover:text-white transition-colors">Home</a></li>
+              <li><a href="/#services" className="hover:text-white transition-colors">Servizi</a></li>
+              <li><Link href="/offerte" className="hover:text-white transition-colors">Magazzino & Offerte</Link></li>
+              <li><a href="/#contact" className="hover:text-white transition-colors">Contatti</a></li>
               <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
             </ul>
           </div>
